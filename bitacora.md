@@ -92,5 +92,24 @@ head -> A -> B -> C -> N -> null
 |estaVacia	|O(1)	|compara un número guardado
 |obtenerTamanio	|O(1)|	devuelve un número guardado
 
+## Mini reto 3 - Corregir el historial sin romper la cadena
+|nodo|cabeza	|cola|	tamanio|	Devuelve|
+|-----|----|-----|------|-----|
+|A→B→C eliminar cabeza 'A'| B	|C	|2	|"A"
+|A→B→C eliminar un nodo intermedio 'B'| A	| C |2	|"B"
+|A→B→C eliminar cola 'C'| A	|B	|2 |	"C"
 
+### Tabla complejidad metodos
 
+|metodo | Peor Caso | Por que ?|
+|------|------|-----|
+|buscar| O(n) | Recorre toda la lista en busca del nodo, si no lo encuentra; null|
+|insertarDespuesDe | O(n) | Busca el nodo y lo inserta depues de él|
+|eliminar| O(n) | Recorre todo la lista en busca del nodo con la condicion, si no, null
+
+- **Complejidad:** peor caso O(n) (el nodo está al final o no existe). Eliminar la cabeza es O(1), porque cae en la primera vuelta.
+
+### Por que es necesario recorrer toda la loista para eliminar la cola ? }
+
+Por que en una lista simplemente enlaza solo se conoce su siguiente, nunca al anterior,
+la unica manera de llegar es ir de uno en uno, elemento por elemento.

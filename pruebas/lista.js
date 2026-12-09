@@ -69,3 +69,5 @@ mostrar(lista6, "Lista con varios nodos + Agregar Al Final('N')", {
     cabeza: "C",
     cola: "N"
 })
+
+

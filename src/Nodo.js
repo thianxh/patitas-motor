@@ -4,7 +4,6 @@ class Nodo {
         this.siguiente = null
     }
 }
-
 module.exports = {
     Nodo
 }
