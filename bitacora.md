@@ -109,7 +109,25 @@ head -> A -> B -> C -> N -> null
 
 - **Complejidad:** peor caso O(n) (el nodo está al final o no existe). Eliminar la cabeza es O(1), porque cae en la primera vuelta.
 
-### Por que es necesario recorrer toda la loista para eliminar la cola ? }
+### Por que es necesario recorrer toda la loista para eliminar la cola ? 
 
 Por que en una lista simplemente enlaza solo se conoce su siguiente, nunca al anterior,
 la unica manera de llegar es ir de uno en uno, elemento por elemento.
+
+## Mini reto 4 - Patitas v0.1: historiales completos
+
+### Tabla comparativa ListaEnlazada vs Arreglo
+
+|operación| ListaEnlazada | Arreglo|
+|--------|-------|------|
+|Agregar al Final| O(1) | O(1)|
+|Agregar al inicio| O(1) | O(n) |
+|acceder a la atencion numero k | O(n) | O(1)|
+|Buscar| O(n) | O(n) |
+|Eliminar la primera| O(1) | O(n)|
+
+
+- La lista enlazada gana en Operaciones diarias de una clinica veteriana, y puede ser optimo ya que parte de los extremos y un array
+	de posiciones
+
+- El arreglo me srive cuando necesito un dato puntual y debo recurrir a él
