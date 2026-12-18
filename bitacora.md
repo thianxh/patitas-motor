@@ -293,3 +293,30 @@ Con la categoría **Cirugías**:
   - El descuento efectivo termina siendo del **19 %** (`1 - 0.9 * 0.9 = 0.19`), cobrando **`70.200`** menos de lo debido.
 
 Por eso se separa `sumarServicios(categoria)` (que solo suma precios) de `precioPaquete(categoria)` (que aplica `total * 0.9` una única vez).
+
+## Mini reto 11 - El historial, de forma recursiva
+
+### Por qué `imprimirAlReves()` funciona sin arreglos ni pilas explícitas
+
+En `imprimirAlReves()`, primero se hace la llamada recursiva `imprimir(nodo.siguiente)` y después se ejecuta `console.log(nodo.dato)`. Cada llamada queda pausada en la **pila de llamadas (LIFO)** de JavaScript esperando a que termine la siguiente. Cuando llega al caso base (`nodo === null`), las llamadas se van cerrando en orden inverso, imprimiendo primero el último nodo y al final la cabeza.
+
+### Prueba de desbordamiento con 100.000 nodos
+
+Al ejecutar `tamanioRecursivo()` sobre una `ListaEnlazada` con 100.000 nodos se obtiene:
+
+| Operación | Tiempo (iterativa) | Memoria (iterativa) | Tiempo (recursiva) | Memoria (recursiva) |
+|---|---|---|---|---|
+| Tamaño (`obtenerTamanio` vs `tamanioRecursivo`) | O(1) | O(1) | O(n) | O(n) |
+| Costo total (`recorrer` vs `costoTotalRecursivo`) | O(n) | O(1) | O(n) | O(n) |
+| Buscar (`buscar` vs `buscarRecursivo`) | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés (`imprimirAlReves`) | O(n) | O(n) (requiere arreglo/pila auxiliar) | O(n) | O(n) (pila de llamadas) |
+
+Decisión final para el motor
+
+- **Tamaño:** queda oficial la versión iterativa (obtenerTamanio()), porque devuelve el contador guardado en O(1) de tiempo y memoria.
+
+- **Costo total:** queda oficial la versión iterativa con recorrer(), porque evita el riesgo de desbordamiento de pila y usa memoria O(1).
+
+- **Buscar:** queda oficial la versión iterativa (buscar()), porque recorre en el mismo tiempo O(n) usando memoria O(1) y soporta listas grandes sin errores.
+
+- **Imprimir al revés:** se mantiene imprimirAlReves() solo para historiales cortos por su simplicidad; si en el futuro los historiales crecieran a decenas de miles de registros, convendría reemplazarla por una versión iterativa con una Pila explícita en heap.
