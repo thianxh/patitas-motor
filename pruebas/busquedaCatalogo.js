@@ -4,7 +4,7 @@ const {
     sumarServicios,
     precioPaquete,
     serviciosEnRango
-} = require('../src/busquedaCatalogo.js');
+} = require('../src/dominio/busquedaCatalogo.js');
 
 const catalogo = {
     nombre: "Patitas",

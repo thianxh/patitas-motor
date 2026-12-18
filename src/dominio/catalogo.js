@@ -80,26 +80,26 @@ function profundidad(categoria) {
     }
     return 1 + maxSub;
 }
+if (require.main === module) {
+    console.log("--- Catalogo original ---");
+    listarCatalogo(catalogo);
+    console.log("Total servicios:", contarServicios(catalogo));
+    console.log("Profundidad:", profundidad(catalogo));
 
-console.log("--- Catalogo original ---");
-listarCatalogo(catalogo);
-console.log("Total servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
+    const especializada = catalogo.subcategorias[0].subcategorias[0];
+    especializada.subcategorias.push({
+        nombre: "Oftalmología",
+        servicios: [
+            { nombre: "Examen ocular", precio: 95000 }
+        ],
+        subcategorias: []
+    });
 
-const especializada = catalogo.subcategorias[0].subcategorias[0];
-especializada.subcategorias.push({
-    nombre: "Oftalmología",
-    servicios: [
-        { nombre: "Examen ocular", precio: 95000 }
-    ],
-    subcategorias: []
-});
-
-console.log("\n--- Catalogo con Oftalmología ---");
-listarCatalogo(catalogo);
-console.log("Total servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
-
+    console.log("\n--- Catalogo con Oftalmología ---");
+    listarCatalogo(catalogo);
+    console.log("Total servicios:", contarServicios(catalogo));
+    console.log("Profundidad:", profundidad(catalogo));
+}
 module.exports = {
     catalogo,
     contarServicios,

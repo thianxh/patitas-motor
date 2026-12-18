@@ -320,3 +320,22 @@ Decisión final para el motor
 - **Buscar:** queda oficial la versión iterativa (buscar()), porque recorre en el mismo tiempo O(n) usando memoria O(1) y soporta listas grandes sin errores.
 
 - **Imprimir al revés:** se mantiene imprimirAlReves() solo para historiales cortos por su simplicidad; si en el futuro los historiales crecieran a decenas de miles de registros, convendría reemplazarla por una versión iterativa con una Pila explícita en heap.
+
+## Mini reto 12 - Patitas v1.0: lanzamiento
+
+### Resumen de los 12 MiniRetos
+
+| MiniReto | Qué se construyó | Estructura / técnica elegida | Por qué |
+|---|---|---|---|
+| 1 | `Nodo` y prueba de enlaces | Nodo simplemente enlazado | Base ligera para construir estructuras dinámicas sin tamaños fijos. |
+| 2 | `ListaEnlazada` con inserción y recorrido | Lista enlazada con `cabeza` y `cola` | Insertar al inicio y al final en O(1) para historiales crecientes. |
+| 3 | `buscar`, `insertarDespuesDe`, `eliminar` | Lista enlazada secuencial | Permite corregir y consultar historiales manteniendo los enlaces válidos. |
+| 4 | `RegistroClinico` y `reporte.js` (v0.1) | `Map` + `ListaEnlazada` | Acceso rápido O(1) por mascota y crecimiento flexible de su historial. |
+| 5 | `Cola` FIFO y benchmark de 100.000 turnos | Cola basada en nodos (`frente` y `final`) | Evita el O(n) de `Array.prototype.shift` logrando encolar y desencolar en O(1). |
+| 6 | `Recepcion` con urgencias y simulación | Dos instancias de `Cola` | Garantiza prioridad de urgencias respetando orden FIFO dentro de cada tipo. |
+| 7 | `Pila` LIFO y `Editor` con deshacer/rehacer | Dos instancias de `Pila` con nodos | El comportamiento LIFO modela exactamente la reversión y reaplicación de acciones en O(1). |
+| 8 | Simulación integrada y validación de sala vacía (v0.2) | Integración de `Recepcion`, `Editor`, `Cola`, `Pila` y `ListaEnlazada` | Permite operar el flujo completo de una mañana clínica de forma segura. |
+| 9 | `catalogo.js` con conteo, listado y profundidad | Árbol de objetos + recursión | Maneja jerarquías anidadas de cualquier profundidad sin ciclos fijos. |
+| 10 | `busquedaCatalogo.js` (búsqueda, rutas, paquetes y rango) | Recursión con retorno temprano y función auxiliar | Detiene la búsqueda al hallar el servicio y aplica el 10 % de descuento una sola vez al final. |
+| 11 | Métodos recursivos en `ListaEnlazada` y prueba de stack overflow | Recursión sobre nodos vs iteración | Demostró el costo O(n) en la pila de llamadas y permitió mantener las versiones iterativas O(1) en memoria como oficiales. |
+| 12 | `demo.js`, `pruebas/todo.js`, reorganización en `src/estructuras` y `src/dominio`, README v1.0 | Modularización + suite automatizada OK/FALLA | Deja el motor Patitas v1.0 listo para presentación, clonado y ejecución desde cero. |

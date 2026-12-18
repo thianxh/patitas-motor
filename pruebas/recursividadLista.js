@@ -1,5 +1,5 @@
-const { RegistroClinico } = require('../src/RegistroClinico.js');
-const { ListaEnlazada } = require('../src/ListaEnlazada.js');
+const { RegistroClinico } = require('../src/dominio/RegistroClinico.js');
+const { ListaEnlazada } = require('../src/estructuras/ListaEnlazada.js');
 
 const data = [
     { mascota: "Lola", fecha: "02/02", motivo: "Vacunación anual", veterinario: "Dra. Ríos", costo: 85000 },

@@ -1,4 +1,4 @@
-const { Pila } = require('./Pila.js');
+const { Pila } = require('../estructuras/Pila.js');
 const { RegistroClinico } = require('./RegistroClinico.js');
 
 class Editor {

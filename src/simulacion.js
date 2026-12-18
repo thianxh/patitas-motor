@@ -1,5 +1,5 @@
-const { Recepcion } = require('./Recepcion.js');
-const { Editor } = require('./Editor.js');
+const { Recepcion } = require('./dominio/Recepcion.js');
+const { Editor } = require('./dominio/Editor.js');
 
 function horaAMinutos(hora) {
     const partes = hora.split(':');

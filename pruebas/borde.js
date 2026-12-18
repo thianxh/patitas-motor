@@ -1,4 +1,4 @@
-const {ListaEnlazada} = require('../src/ListaEnlazada');
+const {ListaEnlazada} = require('../src/estructuras/ListaEnlazada.js');
 
 const listaVacia = new ListaEnlazada();
 const unicoNodo = new ListaEnlazada();

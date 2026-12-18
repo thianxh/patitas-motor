@@ -1,4 +1,4 @@
-const { Cola } = require('../src/Cola.js');
+const { Cola } = require('../src/estructuras/Cola.js');
 
 const cola = new Cola();
 
