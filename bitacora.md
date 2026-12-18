@@ -165,4 +165,57 @@ Ejecución de `node pruebas/cola.js`:
 
 ### Explicación de la diferencia
 
-Al desencolar 100.000 elementos, la `Cola` basada en nodos ejecuta cada salida en tiempo constante O(1), por lo que el total es proporcional a `n`. En cambio, `shift()` en un arreglo reindexa y desplaza los elementos restantes en cada llamada (O(n) por operación), lo que convierte `n` eliminaciones al inicio en un costo total cuadrático O(n²). Por eso la `Cola` fue aproximadamente 39 veces más rápida en la prueba.
+Al desencolar 100.000 elementos, la `Cola` basada en nodos ejecuta cada salida en tiempo constante O(1), por lo que el total es proporcional a `n`. En cambio, `shift()` en un arreglo reindexa y desplaza los elementos restantes en cada llamada (O(n) por operación), lo que convierte `n` eliminaciones al inicio en un costo total cuadrático O(n²). Por eso la `Cola` fue aproximadamente 39 veces más rápida en la prueba
+
+## Mini reto 6 - Urgencias primero
+
+### Cálculo manual antes de programar la simulación
+
+Cada atención dura 20 minutos y solo hay un consultorio. Solo se puede atender a quien ya llegó y las urgencias tienen prioridad sobre las consultas generales.
+
+| Orden | Mascota | Tipo | Llegada | Inicio de atención | Fin de atención | Espera (min) |
+|---|---|---|---|---|---|---|
+| 1 | Toby | General | 8:00 | 8:00 | 8:20 | 0 |
+| 2 | Luna | Urgencia | 8:10 | 8:20 | 8:40 | 10 |
+| 3 | Kira | Urgencia | 8:25 | 8:40 | 9:00 | 15 |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 | 9:20 | 0 |
+| 5 | Max | General | 8:05 | 9:20 | 9:40 | 75 |
+| 6 | Simón | General | 8:20 | 9:40 | 10:00 | 80 |
+| 7 | Nala | General | 8:40 | 10:00 | 10:20 | 80 |
+
+Promedios manuales:
+- Urgencias: (10 + 15 + 0) / 3 = **8.33 min**
+- Generales: (0 + 75 + 80 + 80) / 4 = **58.75 min**
+
+### Comparación con el resultado de `node src/simulacion.js`
+
+El orden de atención, las horas de inicio, los minutos de espera y los promedios (`8.33 min` para urgencias y `58.75 min` para generales) coinciden exactamente con el cálculo manual. No se presentaron discrepancias ni errores que corregir.
+
+## Mini reto 7 - Deshacer y rehacer: la pila
+
+### Decisión de implementación para `Pila`
+
+Se construyó `Pila` usando **nodos** (reutilizando la clase `Nodo` del proyecto):
+- Todas las operaciones (`apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio`) son **O(1) estricto** en el peor caso, porque solo manipulan la referencia `tope` y el contador `cantidad`.
+- Un arreglo también permite `push`/`pop` en O(1) amortizado, pero internamente puede redimensionar memoria al crecer; con nodos se mantiene consistencia con `ListaEnlazada` y `Cola`.
+
+### Traza de la secuencia de 8 pasos
+
+Las pilas se muestran de `tope -> base`.
+
+| Paso | Acción | Historial de Lola | `pilaDeshacer` | `pilaRehacer` |
+|---|---|---|---|---|
+| 1 | `agregar A` | `[A]` | `[agregar A]` | `[]` |
+| 2 | `agregar B` | `[A, B]` | `[agregar B, agregar A]` | `[]` |
+| 3 | `eliminar A` | `[B]` | `[eliminar A, agregar B, agregar A]` | `[]` |
+| 4 | `deshacer` | `[A, B]` | `[agregar B, agregar A]` | `[eliminar A]` |
+| 5 | `deshacer` | `[A]` | `[agregar A]` | `[agregar B, eliminar A]` |
+| 6 | `rehacer` | `[A, B]` | `[agregar B, agregar A]` | `[eliminar A]` |
+| 7 | `agregar C` | `[A, B, C]` | `[agregar C, agregar B, agregar A]` | `[]` |
+| 8 | `rehacer` | `[A, B, C]` | `[agregar C, agregar B, agregar A]` | `[]` |
+
+Verificación:
+- Al deshacer `eliminar A` (paso 4), `A` regresa al inicio del historial conservando el orden `[A, B]`.
+- Al ejecutar `agregar C` (paso 7), `pilaRehacer` se vacía.
+- El último `rehacer` (paso 8) devuelve `null` y no modifica el historial.
+- Llamar `deshacer()` o `rehacer()` con la pila vacía devuelve `null` sin errores.
