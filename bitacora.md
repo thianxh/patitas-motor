@@ -234,3 +234,40 @@ Verificación:
 | `Pila` | LIFO | Almacenar historial de acciones para deshacer y rehacer | `apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio`: O(1) |
 | `Editor` (dos pilas) | LIFO | Envolver `RegistroClinico` con `agregar`, `eliminar`, `deshacer` y `rehacer` | `agregar`: O(1); `eliminar`: O(n); `deshacer` / `rehacer`: O(1) o O(n) si requiere buscar en la lista |
 
+## Mini reto 9 - El catálogo de servicios anidado
+
+### Diseño de las funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios(categoria)` | Implícito: si `categoria.subcategorias` está vacío, no entra al `for...of` y devuelve `categoria.servicios.length`. | Llama a `contarServicios(subcategoria)` por cada elemento en `categoria.subcategorias`. | Suma al `total` local el resultado retornado por cada llamada recursiva. |
+| `listarCatalogo(categoria, nivel)` | Implícito: si `categoria.subcategorias` está vacío, no hace más llamadas recursivas después de imprimir la categoría y sus servicios. | Llama a `listarCatalogo(subcategoria, nivel + 1)` por cada subcategoría. | No devuelve valor; acumula el efecto en consola aumentando la sangría (`"  ".repeat(nivel)`). |
+| `profundidad(categoria)` | Implícito: si `categoria.subcategorias` está vacío, `maxSub` queda en `0` y devuelve `1`. | Llama a `profundidad(subcategoria)` por cada subcategoría. | Toma el máximo `maxSub` entre las subcategorías y devuelve `1 + maxSub`. |
+
+### Verificación al agregar "Oftalmología" dentro de "Especializada"
+
+Sin modificar ninguna de las tres funciones:
+- Original: `contarServicios(catalogo)` = **9**, `profundidad(catalogo)` = **3**.
+- Con "Oftalmología" (1 servicio nuevo): `contarServicios(catalogo)` = **10**, `profundidad(catalogo)` = **4**.
+
+### Traza de la pila de llamadas de `contarServicios` sobre "Cirugías"
+
+1. **Entra** `contarServicios("Cirugías")`:
+   - `total = 0` (`Cirugías` no tiene servicios directos).
+   - Pila: `[Cirugías]`
+2. **Entra** `contarServicios("Esterilización")`:
+   - `total = 2` (`Gata`, `Perra`).
+   - `subcategorias` está vacío (caso base implícito).
+   - Pila: `[Cirugías, Esterilización]`
+3. **Sale** `contarServicios("Esterilización")` -> devuelve `2`.
+   - En `Cirugías`: `total = 0 + 2 = 2`.
+   - Pila: `[Cirugías]`
+4. **Entra** `contarServicios("Limpieza dental")`:
+   - `total = 1` (`Con anestesia`).
+   - `subcategorias` está vacío (caso base implícito).
+   - Pila: `[Cirugías, Limpieza dental]`
+5. **Sale** `contarServicios("Limpieza dental")` -> devuelve `1`.
+   - En `Cirugías`: `total = 2 + 1 = 3`.
+   - Pila: `[Cirugías]`
+6. **Sale** `contarServicios("Cirugías")` -> devuelve `3`.
+   - Pila: `[]`
