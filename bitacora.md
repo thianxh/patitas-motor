@@ -271,3 +271,25 @@ Sin modificar ninguna de las tres funciones:
    - Pila: `[Cirugías]`
 6. **Sale** `contarServicios("Cirugías")` -> devuelve `3`.
    - Pila: `[]`
+
+## Mini reto 10 - Buscar en profundidad: rutas y paquetes
+
+### Error del descuento aplicado en cada llamada recursiva
+
+Si en lugar de separar la suma recursiva (`sumarServicios`) del descuento (`precioPaquete`) se multiplicara por `0.9` en cada llamada recursiva, el descuento se aplicaría varias veces sobre los mismos servicios (una vez por cada nivel de profundidad).
+
+Con la categoría **Cirugías**:
+
+- Suma real de servicios:
+  - Esterilización: `280.000 + 350.000 = 630.000`
+  - Limpieza dental: `150.000`
+  - Total sin descuento: **`780.000`**
+- **Cálculo correcto (descuento una sola vez al final):**
+  - `780.000 * 0.9 =` **`702.000`** (descuento efectivo del 10 %, ahorro de `78.000`).
+- **Cálculo incorrecto (descuento en cada nivel recursivo):**
+  - Subcategoría Esterilización: `630.000 * 0.9 = 567.000`
+  - Subcategoría Limpieza dental: `150.000 * 0.9 = 135.000`
+  - Categoría Cirugías: `(567.000 + 135.000) * 0.9 = 702.000 * 0.9 =` **`631.800`**
+  - El descuento efectivo termina siendo del **19 %** (`1 - 0.9 * 0.9 = 0.19`), cobrando **`70.200`** menos de lo debido.
+
+Por eso se separa `sumarServicios(categoria)` (que solo suma precios) de `precioPaquete(categoria)` (que aplica `total * 0.9` una única vez).
