@@ -219,3 +219,18 @@ Verificación:
 - Al ejecutar `agregar C` (paso 7), `pilaRehacer` se vacía.
 - El último `rehacer` (paso 8) devuelve `null` y no modifica el historial.
 - Llamar `deshacer()` o `rehacer()` con la pila vacía devuelve `null` sin errores.
+
+## Mini reto 8 - Patitas v0.2: la recepción completa
+
+### Tabla de estructuras del motor Patitas v0.2
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| `Nodo` | Secuencial (enlace simple) | Unidad básica reutilizada por `ListaEnlazada`, `Cola` y `Pila` | Crear/enlazar: O(1) |
+| `ListaEnlazada` | Secuencial | Guardar y consultar el historial clínico de cada mascota | `agregarAlInicio`, `agregarAlFinal`, `estaVacia`, `obtenerTamanio`: O(1); `recorrer`, `aArreglo`, `buscar`, `insertarDespuesDe`, `eliminar`: O(n) |
+| `RegistroClinico` (`Map`) | Clave-valor | Indexar la `ListaEnlazada` de historial por nombre de mascota | `get` / `has` / `set` en el mapa: O(1) promedio; `registrarAtencion`: O(1) |
+| `Cola` | FIFO | Gestionar turnos de espera respetando el orden de llegada | `encolar`, `desencolar`, `verFrente`, `estaVacia`, `tamanio`: O(1) |
+| `Recepcion` (dos colas) | FIFO con prioridad | Atender primero `urgencias` y luego `generales` | `registrarLlegada`, `llamarSiguiente`, `hayEspera`: O(1) |
+| `Pila` | LIFO | Almacenar historial de acciones para deshacer y rehacer | `apilar`, `desapilar`, `verTope`, `estaVacia`, `tamanio`: O(1) |
+| `Editor` (dos pilas) | LIFO | Envolver `RegistroClinico` con `agregar`, `eliminar`, `deshacer` y `rehacer` | `agregar`: O(1); `eliminar`: O(n); `deshacer` / `rehacer`: O(1) o O(n) si requiere buscar en la lista |
+
