@@ -131,3 +131,38 @@ la unica manera de llegar es ir de uno en uno, elemento por elemento.
 	de posiciones
 
 - El arreglo me srive cuando necesito un dato puntual y debo recurrir a él
+
+## Mini reto 5 - La sala de espera: una cola de turnos
+
+### Diagrama de la cola (`frente` y `final`)
+
+- Después de encolar a Lola, Toby y Mia:
+
+frente -> [Lola] -> [Toby] -> [Mia] -> null
+^
+final
+
+- Después de desencolar una vez (sale Lola):
+
+### Comparación de rendimiento con 100.000 turnos
+
+Ejecución de `node pruebas/cola.js`:
+
+| Implementación | Operación | Tiempo medido |
+|---|---|---|
+| `Cola` (nodos) | Encolar + desencolar 100.000 turnos | `95.072ms` |
+| `Arreglo` (`push` + `shift`) | Encolar + desencolar 100.000 turnos | `3.703s` |
+
+### Complejidad de cada operación
+
+| Operación | `Cola` (nodos) | `Arreglo` (`push` / `shift`) | Justificación |
+|---|---|---|---|
+| Encolar / `push` | O(1) | O(1) amortizado | `Cola` solo enlaza un nuevo nodo al final usando la referencia `final`. `push` agrega al final del arreglo. |
+| Desencolar / `shift` | O(1) | O(n) | `Cola` solo mueve `frente` a `frente.siguiente` sin recorrer ni desplazar elementos. `shift` elimina el índice `0` y debe mover todos los elementos restantes una posición hacia la izquierda. |
+| Ver frente / `[0]` | O(1) | O(1) | Ambos acceden directamente al primer elemento sin recorrer. |
+| Está vacía | O(1) | O(1) | Comparan un contador o `length` con `0`. |
+| Tamaño | O(1) | O(1) | Devuelven directamente el contador guardado (`cantidad` o `length`). |
+
+### Explicación de la diferencia
+
+Al desencolar 100.000 elementos, la `Cola` basada en nodos ejecuta cada salida en tiempo constante O(1), por lo que el total es proporcional a `n`. En cambio, `shift()` en un arreglo reindexa y desplaza los elementos restantes en cada llamada (O(n) por operación), lo que convierte `n` eliminaciones al inicio en un costo total cuadrático O(n²). Por eso la `Cola` fue aproximadamente 39 veces más rápida en la prueba.
